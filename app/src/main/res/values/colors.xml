@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Map letterbox colour: what shows for the instant before the map draws. -->
+    <color name="launch_background">#032A25</color>
+    <color name="ic_launcher_background">#1B003B</color>
+</resources>

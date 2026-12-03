@@ -1,0 +1,1271 @@
+{
+ "schemaVersion": 1,
+ "rules": {
+  "cuteCost": 50,
+  "epicCost": 100,
+  "freeSamples": "The FIRST cute sticker of each category can be bought without Pro (10 in all). Everything else in the shop needs Pro.",
+  "trophyStickers": "Some stickers are also handed out free by awards (see achievements.json stickerReward); those are owned outright, never Pro-locked.",
+  "ids": "Sticker ids are saved on the device (owned + placed). Never rename or reuse one."
+ },
+ "categories": [
+  {
+   "id": "animals",
+   "name": "Animal Kingdom",
+   "emoji": "🦁",
+   "cute": [
+    {
+     "id": "animal_c1",
+     "image": "StickerC01",
+     "cost": 50,
+     "fallbackEmoji": "🐾",
+     "description": "lion"
+    },
+    {
+     "id": "animal_c2",
+     "image": "StickerC02",
+     "cost": 50,
+     "fallbackEmoji": "🐾",
+     "description": "tiger"
+    },
+    {
+     "id": "animal_c4",
+     "image": "StickerC04",
+     "cost": 50,
+     "fallbackEmoji": "🐾",
+     "description": "monkey"
+    },
+    {
+     "id": "animal_c5",
+     "image": "StickerC05",
+     "cost": 50,
+     "fallbackEmoji": "🐾",
+     "description": "giraffe"
+    },
+    {
+     "id": "animal_c6",
+     "image": "StickerC06",
+     "cost": 50,
+     "fallbackEmoji": "🐾",
+     "description": "panda"
+    },
+    {
+     "id": "animal_c8",
+     "image": "StickerC08",
+     "cost": 50,
+     "fallbackEmoji": "🐾",
+     "description": "cat"
+    },
+    {
+     "id": "animal_c9",
+     "image": "StickerC09",
+     "cost": 50,
+     "fallbackEmoji": "🐾",
+     "description": "dog"
+    },
+    {
+     "id": "animal_c11",
+     "image": "StickerC11",
+     "cost": 50,
+     "fallbackEmoji": "🐾",
+     "description": "otter"
+    },
+    {
+     "id": "animal_c12",
+     "image": "StickerC12",
+     "cost": 50,
+     "fallbackEmoji": "🐾",
+     "description": "hedgehog"
+    },
+    {
+     "id": "animal_c13",
+     "image": "StickerC13",
+     "cost": 50,
+     "fallbackEmoji": "🐾",
+     "description": "raccoon"
+    }
+   ],
+   "epic": [
+    {
+     "id": "animal_e18",
+     "image": "StickerE18",
+     "cost": 100,
+     "fallbackEmoji": "👑",
+     "description": "pink deer"
+    },
+    {
+     "id": "animal_e19",
+     "image": "StickerE19",
+     "cost": 100,
+     "fallbackEmoji": "👑",
+     "description": "gold lion"
+    },
+    {
+     "id": "animal_e20",
+     "image": "StickerE20",
+     "cost": 100,
+     "fallbackEmoji": "👑",
+     "description": "fairy bunny"
+    },
+    {
+     "id": "animal_e21",
+     "image": "StickerE21",
+     "cost": 100,
+     "fallbackEmoji": "👑",
+     "description": "crowned unicorn"
+    },
+    {
+     "id": "animal_e22",
+     "image": "StickerE22",
+     "cost": 100,
+     "fallbackEmoji": "👑",
+     "description": "royal elephant"
+    },
+    {
+     "id": "animal_e23",
+     "image": "StickerE23",
+     "cost": 100,
+     "fallbackEmoji": "👑",
+     "description": "flower deer"
+    }
+   ]
+  },
+  {
+   "id": "galaxy",
+   "name": "Galaxy Quest",
+   "emoji": "🚀",
+   "cute": [
+    {
+     "id": "galaxy_c1",
+     "image": "StickerG01",
+     "cost": 50,
+     "fallbackEmoji": "🚀",
+     "description": "astronaut penguin"
+    },
+    {
+     "id": "galaxy_c2",
+     "image": "StickerG02",
+     "cost": 50,
+     "fallbackEmoji": "🚀",
+     "description": "smiling ringed planet"
+    },
+    {
+     "id": "galaxy_c3",
+     "image": "StickerG03",
+     "cost": 50,
+     "fallbackEmoji": "🚀",
+     "description": "bunny on a rocket"
+    },
+    {
+     "id": "galaxy_c4",
+     "image": "StickerG04",
+     "cost": 50,
+     "fallbackEmoji": "🚀",
+     "description": "astronaut boy on the moon"
+    },
+    {
+     "id": "galaxy_c5",
+     "image": "StickerG05",
+     "cost": 50,
+     "fallbackEmoji": "🚀",
+     "description": "astronaut elephant"
+    }
+   ],
+   "epic": [
+    {
+     "id": "galaxy_e1",
+     "image": "StickerGE01",
+     "cost": 100,
+     "fallbackEmoji": "🌌",
+     "description": "star fighter streaking past a galaxy"
+    },
+    {
+     "id": "galaxy_e2",
+     "image": "StickerGE02",
+     "cost": 100,
+     "fallbackEmoji": "🌌",
+     "description": "astronaut watching a ringed planet"
+    },
+    {
+     "id": "galaxy_e3",
+     "image": "StickerGE03",
+     "cost": 100,
+     "fallbackEmoji": "🌌",
+     "description": "star wizard juggling planets"
+    },
+    {
+     "id": "galaxy_e4",
+     "image": "StickerGE04",
+     "cost": 100,
+     "fallbackEmoji": "🌌",
+     "description": "unicorn astronaut on a cloud"
+    },
+    {
+     "id": "galaxy_e5",
+     "image": "StickerGE05",
+     "cost": 100,
+     "fallbackEmoji": "🌌",
+     "description": "alien flying a saucer"
+    },
+    {
+     "id": "galaxy_e6",
+     "image": "StickerGE06",
+     "cost": 100,
+     "fallbackEmoji": "🌌",
+     "description": "robot astronaut hugging a star"
+    },
+    {
+     "id": "galaxy_e7",
+     "image": "StickerGE07",
+     "cost": 100,
+     "fallbackEmoji": "🌌",
+     "description": "smiling sun with wavy flame rays"
+    },
+    {
+     "id": "galaxy_e8",
+     "image": "StickerGE08",
+     "cost": 100,
+     "fallbackEmoji": "🌌",
+     "description": "planet Earth, Americas facing out"
+    },
+    {
+     "id": "galaxy_e9",
+     "image": "StickerGE09",
+     "cost": 100,
+     "fallbackEmoji": "🌌",
+     "description": "ringed gas giant among sparkles"
+    },
+    {
+     "id": "galaxy_e10",
+     "image": "StickerGE10",
+     "cost": 100,
+     "fallbackEmoji": "🌌",
+     "description": "cratered asteroid studded with gems"
+    },
+    {
+     "id": "galaxy_e11",
+     "image": "StickerGE11",
+     "cost": 100,
+     "fallbackEmoji": "🌌",
+     "description": "shooting star with a glittering tail"
+    }
+   ]
+  },
+  {
+   "id": "dino",
+   "name": "Dino Valley",
+   "emoji": "🦖",
+   "cute": [
+    {
+     "id": "dino_c1",
+     "image": "StickerD01",
+     "cost": 50,
+     "fallbackEmoji": "🦕",
+     "description": "baby T. rex by a footprint sign"
+    },
+    {
+     "id": "dino_c2",
+     "image": "StickerD02",
+     "cost": 50,
+     "fallbackEmoji": "🦕",
+     "description": "brachiosaurus munching leaves"
+    },
+    {
+     "id": "dino_c3",
+     "image": "StickerD03",
+     "cost": 50,
+     "fallbackEmoji": "🦕",
+     "description": "triceratops with a flower crown"
+    },
+    {
+     "id": "dino_c4",
+     "image": "StickerD04",
+     "cost": 50,
+     "fallbackEmoji": "🦕",
+     "description": "stegosaurus with sunset plates"
+    },
+    {
+     "id": "dino_c5",
+     "image": "StickerD05",
+     "cost": 50,
+     "fallbackEmoji": "🦕",
+     "description": "hatchling in a cracked egg"
+    },
+    {
+     "id": "dino_c6",
+     "image": "StickerD06",
+     "cost": 50,
+     "fallbackEmoji": "🦕",
+     "description": "blue pterodactyl gliding, wings spread"
+    },
+    {
+     "id": "dino_c7",
+     "image": "StickerD07",
+     "cost": 50,
+     "fallbackEmoji": "🦕",
+     "description": "teal triceratops with a spotted frill"
+    }
+   ],
+   "epic": [
+    {
+     "id": "dino_e1",
+     "image": "StickerDE01",
+     "cost": 100,
+     "fallbackEmoji": "🦖",
+     "description": "crystal ankylosaurus with a gem club"
+    },
+    {
+     "id": "dino_e2",
+     "image": "StickerDE02",
+     "cost": 100,
+     "fallbackEmoji": "🦖",
+     "description": "spinosaurus before a volcano"
+    },
+    {
+     "id": "dino_e3",
+     "image": "StickerDE03",
+     "cost": 100,
+     "fallbackEmoji": "🦖",
+     "description": "T. rex wearing a leaf necklace"
+    },
+    {
+     "id": "dino_e4",
+     "image": "StickerDE04",
+     "cost": 100,
+     "fallbackEmoji": "🦖",
+     "description": "crystal triceratops in blossom"
+    },
+    {
+     "id": "dino_e5",
+     "image": "StickerDE05",
+     "cost": 100,
+     "fallbackEmoji": "🦖",
+     "description": "roaring T. rex at sunset"
+    },
+    {
+     "id": "dino_e6",
+     "image": "StickerDE06",
+     "cost": 100,
+     "fallbackEmoji": "🦖",
+     "description": "crowned crystal T. rex by a waterfall"
+    },
+    {
+     "id": "dino_e7",
+     "image": "StickerDE07",
+     "cost": 100,
+     "fallbackEmoji": "🦖",
+     "description": "chef triceratops with a burger"
+    },
+    {
+     "id": "dino_e8",
+     "image": "StickerDE08",
+     "cost": 100,
+     "fallbackEmoji": "🦖",
+     "description": "pterodactyl trailing a ribbon of sparkles"
+    }
+   ]
+  },
+  {
+   "id": "ocean",
+   "name": "Ocean Paradise",
+   "emoji": "🐬",
+   "cute": [
+    {
+     "id": "ocean_c1",
+     "image": "StickerO01",
+     "cost": 50,
+     "fallbackEmoji": "🐬",
+     "description": "leaping dolphin in a splash"
+    },
+    {
+     "id": "ocean_c2",
+     "image": "StickerO02",
+     "cost": 50,
+     "fallbackEmoji": "🐬",
+     "description": "spouting whale over a wave"
+    },
+    {
+     "id": "ocean_c3",
+     "image": "StickerO03",
+     "cost": 50,
+     "fallbackEmoji": "🐬",
+     "description": "sea turtle above the coral"
+    },
+    {
+     "id": "ocean_c4",
+     "image": "StickerO04",
+     "cost": 50,
+     "fallbackEmoji": "🐬",
+     "description": "octopus with a pearl"
+    },
+    {
+     "id": "ocean_c5",
+     "image": "StickerO05",
+     "cost": 50,
+     "fallbackEmoji": "🐬",
+     "description": "crab holding a scallop shell"
+    },
+    {
+     "id": "ocean_c6",
+     "image": "StickerO06",
+     "cost": 50,
+     "fallbackEmoji": "🐬",
+     "description": "clownfish in a pink anemone"
+    },
+    {
+     "id": "ocean_c7",
+     "image": "StickerO07",
+     "cost": 50,
+     "fallbackEmoji": "🐬",
+     "description": "seahorse with a rainbow fin"
+    },
+    {
+     "id": "ocean_c8",
+     "image": "StickerO08",
+     "cost": 50,
+     "fallbackEmoji": "🐬",
+     "description": "pufferfish over the coral"
+    },
+    {
+     "id": "ocean_c9",
+     "image": "StickerO09",
+     "cost": 50,
+     "fallbackEmoji": "🐬",
+     "description": "seal pup with a starfish friend"
+    },
+    {
+     "id": "ocean_c10",
+     "image": "StickerO10",
+     "cost": 50,
+     "fallbackEmoji": "🐬",
+     "description": "squid among the bubbles"
+    }
+   ],
+   "epic": [
+    {
+     "id": "ocean_e1",
+     "image": "StickerOE01",
+     "cost": 100,
+     "fallbackEmoji": "🌊",
+     "description": "galaxy orca full of stars"
+    },
+    {
+     "id": "ocean_e2",
+     "image": "StickerOE02",
+     "cost": 100,
+     "fallbackEmoji": "🌊",
+     "description": "crowned whale shark with pearls"
+    },
+    {
+     "id": "ocean_e3",
+     "image": "StickerOE03",
+     "cost": 100,
+     "fallbackEmoji": "🌊",
+     "description": "jewelled lobster by a treasure chest"
+    },
+    {
+     "id": "ocean_e4",
+     "image": "StickerOE04",
+     "cost": 100,
+     "fallbackEmoji": "🌊",
+     "description": "angelfish queen before a coral palace"
+    },
+    {
+     "id": "ocean_e5",
+     "image": "StickerOE05",
+     "cost": 100,
+     "fallbackEmoji": "🌊",
+     "description": "dolphin leaping through a wave"
+    },
+    {
+     "id": "ocean_e6",
+     "image": "StickerOE06",
+     "cost": 100,
+     "fallbackEmoji": "🌊",
+     "description": "crowned lionfish over the reef"
+    },
+    {
+     "id": "ocean_e7",
+     "image": "StickerOE07",
+     "cost": 100,
+     "fallbackEmoji": "🌊",
+     "description": "pearl nautilus princess"
+    },
+    {
+     "id": "ocean_e8",
+     "image": "StickerOE08",
+     "cost": 100,
+     "fallbackEmoji": "🌊",
+     "description": "rainbow mantis shrimp on the gems"
+    }
+   ]
+  },
+  {
+   "id": "explorer",
+   "name": "Explorer's Trail",
+   "emoji": "🧭",
+   "cute": [
+    {
+     "id": "explorer_c1",
+     "image": "StickerX01",
+     "cost": 50,
+     "fallbackEmoji": "🧭",
+     "description": "explorer girl with binoculars and a globe"
+    },
+    {
+     "id": "explorer_c2",
+     "image": "StickerX02",
+     "cost": 50,
+     "fallbackEmoji": "🧭",
+     "description": "hot-air balloon over the world"
+    },
+    {
+     "id": "explorer_c3",
+     "image": "StickerX03",
+     "cost": 50,
+     "fallbackEmoji": "🧭",
+     "description": "smiling suitcase ready to travel"
+    },
+    {
+     "id": "explorer_c4",
+     "image": "StickerX04",
+     "cost": 50,
+     "fallbackEmoji": "🧭",
+     "description": "London bus by Big Ben"
+    },
+    {
+     "id": "explorer_c5",
+     "image": "StickerX05",
+     "cost": 50,
+     "fallbackEmoji": "🧭",
+     "description": "Paris and the Eiffel Tower"
+    }
+   ],
+   "epic": [
+    {
+     "id": "explorer_e1",
+     "image": "StickerXE01",
+     "cost": 100,
+     "fallbackEmoji": "🌍",
+     "description": "Golden World Explorer globe"
+    },
+    {
+     "id": "explorer_e2",
+     "image": "StickerXE02",
+     "cost": 100,
+     "fallbackEmoji": "🌍",
+     "description": "explorers at the Colosseum"
+    },
+    {
+     "id": "explorer_e3",
+     "image": "StickerXE03",
+     "cost": 100,
+     "fallbackEmoji": "🌍",
+     "description": "golden globe and world landmarks"
+    },
+    {
+     "id": "explorer_e4",
+     "image": "StickerXE04",
+     "cost": 100,
+     "fallbackEmoji": "🌍",
+     "description": "yellow road-trip car in the mountains"
+    },
+    {
+     "id": "explorer_e5",
+     "image": "StickerXE05",
+     "cost": 100,
+     "fallbackEmoji": "🌍",
+     "description": "London bus with binoculars and a puppy"
+    }
+   ]
+  },
+  {
+   "id": "blossom",
+   "name": "Blossom Garden",
+   "emoji": "🌺",
+   "cute": [
+    {
+     "id": "blossom_c1",
+     "image": "StickerB01",
+     "cost": 50,
+     "fallbackEmoji": "🌺",
+     "description": "smiling bouquet with a little chick"
+    },
+    {
+     "id": "blossom_c2",
+     "image": "StickerB02",
+     "cost": 50,
+     "fallbackEmoji": "🌺",
+     "description": "glitter butterfly on a pink daisy"
+    },
+    {
+     "id": "blossom_c3",
+     "image": "StickerB03",
+     "cost": 50,
+     "fallbackEmoji": "🌺",
+     "description": "watering can full of blossom"
+    },
+    {
+     "id": "blossom_c4",
+     "image": "StickerB04",
+     "cost": 50,
+     "fallbackEmoji": "🌺",
+     "description": "cherry tree shedding petals"
+    },
+    {
+     "id": "blossom_c5",
+     "image": "StickerB05",
+     "cost": 50,
+     "fallbackEmoji": "🌺",
+     "description": "ladybird resting on a daisy"
+    },
+    {
+     "id": "blossom_c6",
+     "image": "StickerB06",
+     "cost": 50,
+     "fallbackEmoji": "🌺",
+     "description": "toadstool cottage in the flower bed"
+    },
+    {
+     "id": "blossom_c7",
+     "image": "StickerB07",
+     "cost": 50,
+     "fallbackEmoji": "🌺",
+     "description": "blossom tree with a swing and a bluebird"
+    },
+    {
+     "id": "blossom_c8",
+     "image": "StickerB08",
+     "cost": 50,
+     "fallbackEmoji": "🌺",
+     "description": "garden gate, \"Good Things Grow Here\""
+    },
+    {
+     "id": "blossom_c9",
+     "image": "StickerB09",
+     "cost": 50,
+     "fallbackEmoji": "🌺",
+     "description": "bluebird on a flowering birdhouse"
+    },
+    {
+     "id": "blossom_c10",
+     "image": "StickerB10",
+     "cost": 50,
+     "fallbackEmoji": "🌺",
+     "description": "kitten hugging a star"
+    },
+    {
+     "id": "blossom_c11",
+     "image": "StickerB11",
+     "cost": 50,
+     "fallbackEmoji": "🌺",
+     "description": "bluebird singing on a blossom branch"
+    },
+    {
+     "id": "blossom_c12",
+     "image": "StickerB12",
+     "cost": 50,
+     "fallbackEmoji": "🌺",
+     "description": "lilac blossom tree shedding petals"
+    }
+   ],
+   "epic": [
+    {
+     "id": "blossom_e1",
+     "image": "StickerBE01",
+     "cost": 100,
+     "fallbackEmoji": "🌸",
+     "description": "rainbow unicorn in the blossom"
+    },
+    {
+     "id": "blossom_e2",
+     "image": "StickerBE02",
+     "cost": 100,
+     "fallbackEmoji": "🌸",
+     "description": "wisteria gazebo with golden lanterns"
+    },
+    {
+     "id": "blossom_e3",
+     "image": "StickerBE03",
+     "cost": 100,
+     "fallbackEmoji": "🌸",
+     "description": "crowned golden songbird"
+    },
+    {
+     "id": "blossom_e4",
+     "image": "StickerBE04",
+     "cost": 100,
+     "fallbackEmoji": "🌸",
+     "description": "fawn with blossoming antlers"
+    },
+    {
+     "id": "blossom_e5",
+     "image": "StickerBE05",
+     "cost": 100,
+     "fallbackEmoji": "🌸",
+     "description": "moonlit blossom tree over the water"
+    },
+    {
+     "id": "blossom_e6",
+     "image": "StickerBE06",
+     "cost": 100,
+     "fallbackEmoji": "🌸",
+     "description": "crowned butterfly with heart wings"
+    },
+    {
+     "id": "blossom_e7",
+     "image": "StickerBE07",
+     "cost": 100,
+     "fallbackEmoji": "🌸",
+     "description": "lantern-lit gazebo with pink curtains"
+    },
+    {
+     "id": "blossom_e8",
+     "image": "StickerBE08",
+     "cost": 100,
+     "fallbackEmoji": "🌸",
+     "description": "jewelled golden butterfly"
+    },
+    {
+     "id": "blossom_e9",
+     "image": "StickerBE09",
+     "cost": 100,
+     "fallbackEmoji": "🌸",
+     "description": "hummingbird at a sparkling lotus"
+    },
+    {
+     "id": "blossom_e10",
+     "image": "StickerBE10",
+     "cost": 100,
+     "fallbackEmoji": "🌸",
+     "description": "smiling blossom with golden stamens"
+    }
+   ]
+  },
+  {
+   "id": "science",
+   "name": "Science Lab",
+   "emoji": "🔬",
+   "cute": [
+    {
+     "id": "science_c1",
+     "image": "StickerS01",
+     "cost": 50,
+     "fallbackEmoji": "🔬",
+     "description": "bubbling volcano with flasks"
+    },
+    {
+     "id": "science_c2",
+     "image": "StickerS02",
+     "cost": 50,
+     "fallbackEmoji": "🔬",
+     "description": "rainbow DNA helix"
+    },
+    {
+     "id": "science_c3",
+     "image": "StickerS03",
+     "cost": 50,
+     "fallbackEmoji": "🔬",
+     "description": "lab mouse at the Mini Lab"
+    },
+    {
+     "id": "science_c4",
+     "image": "StickerS04",
+     "cost": 50,
+     "fallbackEmoji": "🔬",
+     "description": "robot holding a pink flask"
+    },
+    {
+     "id": "science_c5",
+     "image": "StickerS05",
+     "cost": 50,
+     "fallbackEmoji": "🔬",
+     "description": "smiling atom"
+    },
+    {
+     "id": "science_c6",
+     "image": "StickerS06",
+     "cost": 50,
+     "fallbackEmoji": "🔬",
+     "description": "microscope reading \"Explore Learn Grow\""
+    },
+    {
+     "id": "science_c7",
+     "image": "StickerS07",
+     "cost": 50,
+     "fallbackEmoji": "🔬",
+     "description": "three flasks on a stack of science books"
+    },
+    {
+     "id": "science_c8",
+     "image": "StickerS08",
+     "cost": 50,
+     "fallbackEmoji": "🔬",
+     "description": "light bulb in goggles with \"Bright Ideas\""
+    },
+    {
+     "id": "science_c9",
+     "image": "StickerS09",
+     "cost": 50,
+     "fallbackEmoji": "🔬",
+     "description": "galaxy flask holding a test tube"
+    },
+    {
+     "id": "science_c10",
+     "image": "StickerS10",
+     "cost": 50,
+     "fallbackEmoji": "🔬",
+     "description": "rack of five bubbling test tubes"
+    }
+   ],
+   "epic": [
+    {
+     "id": "science_e1",
+     "image": "StickerSE01",
+     "cost": 100,
+     "fallbackEmoji": "⚗️",
+     "description": "golden DNA chamber among the crystals"
+    },
+    {
+     "id": "science_e2",
+     "image": "StickerSE02",
+     "cost": 100,
+     "fallbackEmoji": "⚗️",
+     "description": "rocket on its gantry at the crystal pad"
+    },
+    {
+     "id": "science_e3",
+     "image": "StickerSE03",
+     "cost": 100,
+     "fallbackEmoji": "⚗️",
+     "description": "glass observatory dome with telescopes"
+    },
+    {
+     "id": "science_e4",
+     "image": "StickerSE04",
+     "cost": 100,
+     "fallbackEmoji": "⚗️",
+     "description": "bench of galaxy flasks under the planets"
+    },
+    {
+     "id": "science_e5",
+     "image": "StickerSE05",
+     "cost": 100,
+     "fallbackEmoji": "⚗️",
+     "description": "golden telescope full of stars"
+    }
+   ]
+  },
+  {
+   "id": "brain",
+   "name": "Brain Castle",
+   "emoji": "🏰",
+   "cute": [
+    {
+     "id": "brain_c1",
+     "image": "StickerBC01",
+     "cost": 50,
+     "fallbackEmoji": "🏰",
+     "description": "graduate brain with a pencil and sums"
+    },
+    {
+     "id": "brain_c2",
+     "image": "StickerBC02",
+     "cost": 50,
+     "fallbackEmoji": "🏰",
+     "description": "crowned tower of number blocks"
+    },
+    {
+     "id": "brain_c3",
+     "image": "StickerBC03",
+     "cost": 50,
+     "fallbackEmoji": "🏰",
+     "description": "smiling abacus, \"Small Steps Big Minds\""
+    },
+    {
+     "id": "brain_c4",
+     "image": "StickerBC04",
+     "cost": 50,
+     "fallbackEmoji": "🏰",
+     "description": "caterpillar counting one to ten"
+    },
+    {
+     "id": "brain_c5",
+     "image": "StickerBC05",
+     "cost": 50,
+     "fallbackEmoji": "🏰",
+     "description": "geometry shapes on a stack of books"
+    },
+    {
+     "id": "brain_c6",
+     "image": "StickerBC06",
+     "cost": 50,
+     "fallbackEmoji": "🏰",
+     "description": "crowned star with a trophy, \"You Did It!\""
+    },
+    {
+     "id": "brain_c7",
+     "image": "StickerBC07",
+     "cost": 50,
+     "fallbackEmoji": "🏰",
+     "description": "fraction pizza, \"Share Divide Learn\""
+    },
+    {
+     "id": "brain_c8",
+     "image": "StickerBC08",
+     "cost": 50,
+     "fallbackEmoji": "🏰",
+     "description": "alarm clock, \"Time to Learn!\""
+    },
+    {
+     "id": "brain_c9",
+     "image": "StickerBC09",
+     "cost": 50,
+     "fallbackEmoji": "🏰",
+     "description": "heart jigsaw, \"Math Is Fun!\""
+    },
+    {
+     "id": "brain_c10",
+     "image": "StickerBC10",
+     "cost": 50,
+     "fallbackEmoji": "🏰",
+     "description": "balance scales weighing number blocks"
+    }
+   ],
+   "epic": [
+    {
+     "id": "brain_e1",
+     "image": "StickerBCE01",
+     "cost": 100,
+     "fallbackEmoji": "👑",
+     "description": "the Infinity Gateway of numbers"
+    },
+    {
+     "id": "brain_e2",
+     "image": "StickerBCE02",
+     "cost": 100,
+     "fallbackEmoji": "👑",
+     "description": "explorer girl and her dragon at the chest"
+    },
+    {
+     "id": "brain_e3",
+     "image": "StickerBCE03",
+     "cost": 100,
+     "fallbackEmoji": "👑",
+     "description": "crowned brain among the formulas"
+    },
+    {
+     "id": "brain_e4",
+     "image": "StickerBCE04",
+     "cost": 100,
+     "fallbackEmoji": "👑",
+     "description": "astronaut girl riding a rocket past Earth"
+    },
+    {
+     "id": "brain_e5",
+     "image": "StickerBCE05",
+     "cost": 100,
+     "fallbackEmoji": "👑",
+     "description": "Brain Castle itself, \"Knowledge Lives Here!\""
+    }
+   ]
+  },
+  {
+   "id": "ancient",
+   "name": "Ancient Kingdom",
+   "emoji": "👑",
+   "cute": [
+    {
+     "id": "ancient_c1",
+     "image": "StickerA01",
+     "cost": 50,
+     "fallbackEmoji": "👑",
+     "description": "Greek urn spilling gems and coins"
+    },
+    {
+     "id": "ancient_c2",
+     "image": "StickerA02",
+     "cost": 50,
+     "fallbackEmoji": "👑",
+     "description": "camel resting at the pyramid"
+    },
+    {
+     "id": "ancient_c3",
+     "image": "StickerA03",
+     "cost": 50,
+     "fallbackEmoji": "👑",
+     "description": "laurel-crowned girl at a Greek temple"
+    },
+    {
+     "id": "ancient_c4",
+     "image": "StickerA04",
+     "cost": 50,
+     "fallbackEmoji": "👑",
+     "description": "Egyptian cat in a golden collar"
+    },
+    {
+     "id": "ancient_c5",
+     "image": "StickerA05",
+     "cost": 50,
+     "fallbackEmoji": "👑",
+     "description": "Roman shield, helmet and sword"
+    },
+    {
+     "id": "ancient_c6",
+     "image": "StickerA06",
+     "cost": 50,
+     "fallbackEmoji": "👑",
+     "description": "kitten in a pharaoh's headdress"
+    },
+    {
+     "id": "ancient_c7",
+     "image": "StickerA07",
+     "cost": 50,
+     "fallbackEmoji": "👑",
+     "description": "lion of the Ishtar Gate"
+    },
+    {
+     "id": "ancient_c8",
+     "image": "StickerA08",
+     "cost": 50,
+     "fallbackEmoji": "👑",
+     "description": "Aztec sun temple with a toucan"
+    },
+    {
+     "id": "ancient_c9",
+     "image": "StickerA09",
+     "cost": 50,
+     "fallbackEmoji": "👑",
+     "description": "camel in festival tassels"
+    },
+    {
+     "id": "ancient_c10",
+     "image": "StickerA10",
+     "cost": 50,
+     "fallbackEmoji": "👑",
+     "description": "desert tent with a lantern and maps"
+    }
+   ],
+   "epic": [
+    {
+     "id": "ancient_e1",
+     "image": "StickerAE01",
+     "cost": 100,
+     "fallbackEmoji": "🏛️",
+     "description": "pharaoh kitten among the treasure"
+    },
+    {
+     "id": "ancient_e2",
+     "image": "StickerAE02",
+     "cost": 100,
+     "fallbackEmoji": "🏛️",
+     "description": "the Sphinx between two braziers"
+    },
+    {
+     "id": "ancient_e3",
+     "image": "StickerAE03",
+     "cost": 100,
+     "fallbackEmoji": "🏛️",
+     "description": "Horus falcon over the pyramids"
+    },
+    {
+     "id": "ancient_e4",
+     "image": "StickerAE04",
+     "cost": 100,
+     "fallbackEmoji": "🏛️",
+     "description": "treasure chest of ankhs and gems"
+    },
+    {
+     "id": "ancient_e5",
+     "image": "StickerAE05",
+     "cost": 100,
+     "fallbackEmoji": "🏛️",
+     "description": "Anubis gateway onto the pyramids"
+    },
+    {
+     "id": "ancient_e6",
+     "image": "StickerAE06",
+     "cost": 100,
+     "fallbackEmoji": "🏛️",
+     "description": "hanging gardens of Babylon"
+    },
+    {
+     "id": "ancient_e7",
+     "image": "StickerAE07",
+     "cost": 100,
+     "fallbackEmoji": "🏛️",
+     "description": "golden temple valley at sunrise"
+    },
+    {
+     "id": "ancient_e8",
+     "image": "StickerAE08",
+     "cost": 100,
+     "fallbackEmoji": "🏛️",
+     "description": "palace floating on the clouds"
+    }
+   ]
+  },
+  {
+   "id": "champion",
+   "name": "Champion's Summit",
+   "emoji": "🏆",
+   "cute": [
+    {
+     "id": "champion_c1",
+     "image": "StickerCS01",
+     "cost": 50,
+     "fallbackEmoji": "🏆",
+     "description": "lion cub in a jewelled crown"
+    },
+    {
+     "id": "champion_c2",
+     "image": "StickerCS02",
+     "cost": 50,
+     "fallbackEmoji": "🏆",
+     "description": "baby elephant sitting up"
+    },
+    {
+     "id": "champion_c3",
+     "image": "StickerCS03",
+     "cost": 50,
+     "fallbackEmoji": "🏆",
+     "description": "penguin with its flippers out"
+    },
+    {
+     "id": "champion_c4",
+     "image": "StickerCS04",
+     "cost": 50,
+     "fallbackEmoji": "🏆",
+     "description": "dolphin leaping from the splash"
+    },
+    {
+     "id": "champion_c5",
+     "image": "StickerCS05",
+     "cost": 50,
+     "fallbackEmoji": "🏆",
+     "description": "smiling globe on a golden stand"
+    },
+    {
+     "id": "champion_c6",
+     "image": "StickerCS06",
+     "cost": 50,
+     "fallbackEmoji": "🏆",
+     "description": "astronaut child waving"
+    },
+    {
+     "id": "champion_c7",
+     "image": "StickerCS07",
+     "cost": 50,
+     "fallbackEmoji": "🏆",
+     "description": "fox cub with a bushy tail"
+    },
+    {
+     "id": "champion_c8",
+     "image": "StickerCS08",
+     "cost": 50,
+     "fallbackEmoji": "🏆",
+     "description": "owl in a mortarboard, reading"
+    },
+    {
+     "id": "champion_c9",
+     "image": "StickerCS09",
+     "cost": 50,
+     "fallbackEmoji": "🏆",
+     "description": "lion cub with a full mane"
+    },
+    {
+     "id": "champion_c11",
+     "image": "StickerCS11",
+     "cost": 50,
+     "fallbackEmoji": "🏆",
+     "description": "winking star with little stars around it"
+    },
+    {
+     "id": "champion_c12",
+     "image": "StickerCS12",
+     "cost": 50,
+     "fallbackEmoji": "🏆",
+     "description": "fluffy kitten in a pink heart collar"
+    },
+    {
+     "id": "champion_c13",
+     "image": "StickerCS13",
+     "cost": 50,
+     "fallbackEmoji": "🏆",
+     "description": "winking sun with pointed rays"
+    }
+   ],
+   "epic": [
+    {
+     "id": "champion_e1",
+     "image": "StickerCSE01",
+     "cost": 100,
+     "fallbackEmoji": "✨",
+     "description": "purple butterfly with heart-patterned wings"
+    },
+    {
+     "id": "champion_e2",
+     "image": "StickerCSE02",
+     "cost": 100,
+     "fallbackEmoji": "✨",
+     "description": "rainbow arch between two smiling clouds"
+    },
+    {
+     "id": "champion_e3",
+     "image": "StickerCSE03",
+     "cost": 100,
+     "fallbackEmoji": "✨",
+     "description": "crowned heart trailing sparkles"
+    },
+    {
+     "id": "champion_e4",
+     "image": "StickerCSE04",
+     "cost": 100,
+     "fallbackEmoji": "✨",
+     "description": "jewelled magic book ringed with light"
+    },
+    {
+     "id": "champion_e5",
+     "image": "StickerCSE05",
+     "cost": 100,
+     "fallbackEmoji": "✨",
+     "description": "erupting volcano under a starry ash cloud"
+    },
+    {
+     "id": "champion_e6",
+     "image": "StickerCSE06",
+     "cost": 100,
+     "fallbackEmoji": "✨",
+     "description": "gold cup set with pink hearts"
+    },
+    {
+     "id": "champion_e7",
+     "image": "StickerCSE07",
+     "cost": 100,
+     "fallbackEmoji": "✨",
+     "description": "rainbow diamond in a ring of sparkles"
+    },
+    {
+     "id": "champion_e8",
+     "image": "StickerCSE08",
+     "cost": 100,
+     "fallbackEmoji": "✨",
+     "description": "pink spellbook with a jewelled heart"
+    },
+    {
+     "id": "champion_e9",
+     "image": "StickerCSE09",
+     "cost": 100,
+     "fallbackEmoji": "✨",
+     "description": "winking pink flower on green leaves"
+    },
+    {
+     "id": "champion_e10",
+     "image": "StickerCSE10",
+     "cost": 100,
+     "fallbackEmoji": "✨",
+     "description": "winking gold crown of hearts and gems"
+    }
+   ]
+  }
+ ]
+}

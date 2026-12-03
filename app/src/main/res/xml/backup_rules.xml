@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Progress (stars, gems, stickers, awards) lives in shared preferences and is
+     backed up with the user's Google backup, so a new phone keeps the journey. -->
+<full-backup-content>
+    <include domain="sharedpref" path="quizspark.xml" />
+</full-backup-content>

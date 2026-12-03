@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Drawables are looked up by name from the game data (islands, stickers) and
+  music tracks by name, so the resource shrinker cannot see them being used.
+  Keep them all.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/*,@raw/*" />

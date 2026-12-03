@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed (monochrome) launcher icon, Android 13+: a star over an island.
+     The system tints it, so only the shape matters. Kept inside the 66 dp
+     safe zone of the 108 dp canvas. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54.00,29.00 L57.64,38.98 L68.27,39.36 L59.90,45.92 L62.82,56.14 L54.00,50.20 L45.18,56.14 L48.10,45.92 L39.73,39.36 L50.36,38.98 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M30,74 Q54,56 78,74 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M30,81 Q36,77 42,81 T54,81 T66,81 T78,81" />
+</vector>

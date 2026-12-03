@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The launcher shows the short name (set on the activity); Settings
+         and the system use the full name (set on the application). -->
+    <string name="app_label">Quiz Island</string>
+    <string name="app_name_full">Quiz Island: Adventure &amp; Fun</string>
+</resources>

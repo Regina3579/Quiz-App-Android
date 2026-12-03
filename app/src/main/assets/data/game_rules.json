@@ -1,0 +1,375 @@
+{
+ "schemaVersion": 1,
+ "structure": {
+  "islands": 10,
+  "levelsPerIsland": 10,
+  "questionsPerLevel": 10,
+  "optionsPerQuestion": 4,
+  "difficultyLadder": {
+   "1-2": "Normal — everyday facts a 7-year-old meets",
+   "3-5": "Medium-hard",
+   "6-8": "Hard — specific names and numbers; adults miss some",
+   "9-10": "Very hard — hard for a well-read adult"
+  }
+ },
+ "stars": {
+  "basis": "percentage correct in one play of a level",
+  "3": ">= 90%",
+  "2": ">= 70%",
+  "1": ">= 50%",
+  "0": "below 50%",
+  "cleared": "a level is cleared when it has >= 1 star",
+  "keepBest": "the saved star count is the best ever, never lowered",
+  "islandStars": "sum of the 10 levels, shown as N/30"
+ },
+ "gems": {
+  "perCorrect": 5,
+  "streakOfThree": 5,
+  "streakOfFive": 10,
+  "streakBonusesPaid": "at most once each per round, based on the longest streak in the round",
+  "perfectRound": 20,
+  "mapLevelBest": 85,
+  "mapLevelsPayEveryPlay": true,
+  "saved": "gems balance and a separate lifetime \"gems earned\" that never goes down",
+  "spentOn": "hints (10/20), 50-50 Magic (25), stickers (50/100)"
+ },
+ "hints": {
+  "availableIn": "island levels only (not Pro rounds, not the Daily Challenge)",
+  "costs": [
+   10,
+   20
+  ],
+  "fiftyFiftyCost": 25,
+  "hintsPerQuestion": "min(2, (options - 2) + (1 if the question has a written clue))",
+  "hint1": "the written clue from hints.json if the question has one, otherwise one wrong answer crossed out",
+  "hint2": "one more wrong answer crossed out",
+  "fiftyFifty": "only on an untouched question (no hint bought yet): crosses out 2 wrong answers at once",
+  "crossedOut": "faded + struck through, NOT removed, so the other pills do not move",
+  "payFirst": "gems are deducted before anything is revealed; if the child cannot afford it, show \"Not enough Gems yet\" and reveal nothing",
+  "notAfterAnswering": true,
+  "resetsEachQuestion": true
+ },
+ "unlocking": {
+  "islands": "Islands 1-9 are always open. Champion's Summit (island 10) opens only when all of islands 1-9 are complete (every level cleared).",
+  "lockedSummitPopup": {
+   "headline": "Finish all 9 adventures first!",
+   "detail": "{done} of 9 done — play every level of each one, then the Summit opens.",
+   "button": "Keep playing!"
+  },
+  "levels": "Level 1 is always open; level N opens when level N-1 has at least 1 star.",
+  "lockedLevelPopup": {
+   "headline": "Finish Level {N-1} first!",
+   "detail": "Level {N} opens as soon as you win Level {N-1}. You can do it!",
+   "button": "Okay!"
+  }
+ },
+ "pro": {
+  "whatNeedsPro": [
+   "Timed Challenge",
+   "Lightning Round",
+   "Perfect Run",
+   "Gems Rush",
+   "Category Master",
+   "sticker shop beyond the 10 free samples",
+   "sticker book pages 6-25"
+  ],
+  "alwaysFree": [
+   "all 10 islands",
+   "all 1,000 questions",
+   "hints",
+   "Daily Challenge",
+   "Trophy Room",
+   "sticker book pages 1-5",
+   "the first cute sticker of each collection"
+  ],
+  "plans": [
+   {
+    "id": "monthly",
+    "iosProductId": "com.regina.QuizApp.pro.monthly",
+    "period": "1 month",
+    "indiaPrice": "₹99"
+   },
+   {
+    "id": "yearly",
+    "iosProductId": "com.regina.QuizApp.pro.yearly",
+    "period": "1 year",
+    "indiaPrice": "₹599",
+    "badge": "Best Value",
+    "line": "That's only {price/12} / month!  Save {percent}%"
+   }
+  ],
+  "defaultSelectedPlan": "yearly",
+  "entitlement": "Pro is on only when the store says the subscription is active. Re-check on launch / when the plans screen opens; restore on demand."
+ },
+ "modes": [
+  {
+   "id": "dailyChallenge",
+   "title": "Daily Challenge",
+   "emoji": "📅",
+   "needsPro": false,
+   "where": "Map (Daily card, top left)",
+   "questions": 5,
+   "secondsPerQuestion": null,
+   "endsOnWrong": false,
+   "streakMultiplier": 1,
+   "streakBonuses": false,
+   "perfectBonus": 5,
+   "completionBonus": 20,
+   "oncePerDay": true,
+   "source": "Today's island (see dailyChallenge)",
+   "tagline": "5 questions from today's adventure · once a day",
+   "palette": [
+    "#6BCCF5",
+    "#3373DB"
+   ],
+   "music": "music_daily",
+   "bestPossibleGems": 50
+  },
+  {
+   "id": "timedChallenge",
+   "title": "Timed Challenge",
+   "emoji": "⏱️",
+   "needsPro": true,
+   "where": "Map (right column, under the sticker book)",
+   "questions": 10,
+   "secondsPerQuestion": 15,
+   "endsOnWrong": false,
+   "streakMultiplier": 1,
+   "streakBonuses": true,
+   "perfectBonus": 20,
+   "completionBonus": 10,
+   "oncePerDay": false,
+   "source": "10 random Pro \"medium\"",
+   "tagline": "10 questions · 15 seconds each",
+   "palette": [
+    "#FC7359",
+    "#ED3873"
+   ],
+   "music": "music_timed",
+   "bestPossibleGems": 95
+  },
+  {
+   "id": "lightningRound",
+   "title": "Lightning Round",
+   "emoji": "⚡️",
+   "needsPro": true,
+   "where": "Pro room",
+   "questions": 10,
+   "secondsPerQuestion": 8,
+   "endsOnWrong": false,
+   "streakMultiplier": 1,
+   "streakBonuses": true,
+   "perfectBonus": 20,
+   "completionBonus": 10,
+   "oncePerDay": false,
+   "source": "10 random Pro \"easy\"",
+   "tagline": "10 easy questions · 8 seconds each",
+   "palette": [
+    "#FFC73D",
+    "#FA7D24"
+   ],
+   "music": "music_lightning",
+   "bestPossibleGems": 95
+  },
+  {
+   "id": "perfectRun",
+   "title": "Perfect Run",
+   "emoji": "🎯",
+   "needsPro": true,
+   "where": "Pro room",
+   "questions": 10,
+   "secondsPerQuestion": null,
+   "endsOnWrong": true,
+   "streakMultiplier": 1,
+   "streakBonuses": true,
+   "perfectBonus": 20,
+   "completionBonus": 20,
+   "oncePerDay": false,
+   "source": "3 easy + 4 medium + 3 hard, in that order",
+   "tagline": "One wrong answer ends the round",
+   "palette": [
+    "#59D1A1",
+    "#1A948C"
+   ],
+   "music": "music_perfect",
+   "bestPossibleGems": 105
+  },
+  {
+   "id": "jewelRush",
+   "displayId": "gemsRush",
+   "title": "Gems Rush",
+   "emoji": "💎",
+   "needsPro": true,
+   "where": "Pro room",
+   "questions": 10,
+   "secondsPerQuestion": null,
+   "endsOnWrong": false,
+   "streakMultiplier": 2,
+   "streakBonuses": true,
+   "perfectBonus": 20,
+   "completionBonus": 10,
+   "oncePerDay": false,
+   "source": "3 easy then 7 medium",
+   "tagline": "Build a streak, earn more gems",
+   "palette": [
+    "#FF75C7",
+    "#B83DDB"
+   ],
+   "music": "music_jewel",
+   "note": "Saved under the id \"jewelRush\" — keep that key for saved scores even though the title is Gems Rush.",
+   "bestPossibleGems": 110
+  },
+  {
+   "id": "categoryMaster",
+   "title": "Category Master",
+   "emoji": "🏅",
+   "needsPro": true,
+   "where": "Pro room",
+   "questions": 15,
+   "secondsPerQuestion": null,
+   "endsOnWrong": false,
+   "streakMultiplier": 1,
+   "streakBonuses": true,
+   "perfectBonus": 20,
+   "completionBonus": 20,
+   "oncePerDay": false,
+   "source": "Player picks an island; 1 random question from each of levels 1-5 and 2 from each of levels 6-10, in level order",
+   "tagline": "15 questions from one category",
+   "palette": [
+    "#73A1FF",
+    "#5452D9"
+   ],
+   "music": "music_category",
+   "bestPossibleGems": 130
+  }
+ ],
+ "dailyChallenge": {
+  "questions": 5,
+  "weekdayIsland": {
+   "Monday": "Jungle Kingdom (0)",
+   "Tuesday": "Galaxy Quest (1)",
+   "Wednesday": "Ocean Paradise (3)",
+   "Thursday": "Dino Valley (2)",
+   "Friday": "Science Lab (6)"
+  },
+  "weekendPool": [
+   4,
+   5,
+   7,
+   8,
+   9
+  ],
+  "weekendPick": "pool[dayNumber mod 5], where dayNumber = whole days since 1970-01-01 at local midnight",
+  "mix": "2 from levels 1-2, 2 from levels 3-5, 1 from levels 6-10; prefer different levels; skip questions seen in the last 21 days unless nothing else is left; top up from anywhere on the island",
+  "stable": "the 5 are chosen once per day (seeded by dayNumber, SplitMix64) and saved, so reopening the app shows the same set",
+  "seenTracking": "every finished island level marks all 10 of its questions as seen today; every daily set marks its 5",
+  "oncePerDay": "locked after its result screen appears (not when started); the map card shows a dark overlay and a tick until local midnight",
+  "perfectBonus": 5,
+  "completionBonus": 20,
+  "noStreakBonuses": true,
+  "bestPossibleGems": 50
+ },
+ "stickerBook": {
+  "pages": 25,
+  "freePages": 5,
+  "lockedPagesLook": "page still turns; white veil, gold border, crown lock, \"Pro Page\", \"Pages 6–25 unlock with Pro\", Unlock button",
+  "gatePopup": {
+   "title": "Unlock full sticker book with Pro.",
+   "body": "Pages 1–5 are yours to fill. Pro unlocks pages 6–25, and every sticker in the shop.",
+   "buttons": [
+    "See Pro",
+    "Keep looking"
+   ]
+  },
+  "stickerBaseSize": 74,
+  "stickerScaleRange": [
+   0.5,
+   2.6
+  ],
+  "stickerPositionClamp": [
+   0.05,
+   0.95
+  ],
+  "noteBoxWidth": "max(120, 30% of page width)",
+  "noteMaxChars": 120,
+  "notePositionClamp": [
+   0.08,
+   0.92
+  ],
+  "notePlaceholder": "Tap to write…",
+  "removeGesture": "long press 0.6 s on a sticker or note",
+  "placement": "new stickers land at the centre (0.5, 0.5); new notes at (0.5, 0.42)",
+  "positions": "x, y are fractions of the page (0-1), so they survive any screen size",
+  "pageTurn": "swipe more than 40 px, or the arrow buttons; 3D leaf flip 0.26 s up + 0.26 s down, page-flip sound",
+  "pageTints": [
+   "#FFFAEB",
+   "#F0FCF2",
+   "#F2F5FF",
+   "#FFF2F7",
+   "#FAF7FF"
+  ],
+  "tips": [
+   [
+    "✋",
+    "Move it",
+    "Drag a sticker or a text box anywhere you like"
+   ],
+   [
+    "✏️",
+    "Write",
+    "Tap a text box to write in it, then tap Done"
+   ],
+   [
+    "🤏",
+    "Resize",
+    "Pinch a sticker to make it bigger or smaller"
+   ],
+   [
+    "🗑",
+    "Take it off",
+    "Press and hold a sticker or a text box to remove it"
+   ],
+   [
+    "📖",
+    "Turn over",
+    "Swipe the page, or tap the arrows at the sides"
+   ]
+  ],
+  "tipsShownAutomatically": "once, the first time the book opens"
+ },
+ "quizResume": {
+  "saved": "after every answer, every Next, every hint",
+  "perLevel": true,
+  "restores": "question index, score, ticks/crosses, an answered-but-not-Next question, crossed-out answers, the clue",
+  "reopenOnLaunch": "if the app was killed with a level on screen, launch goes Map -> trail -> that level",
+  "closeWithX": "keeps the save but does not auto-reopen",
+  "clearedBy": "finishing the level, or Play Again",
+  "discardIf": "the saved question text no longer matches, or score/results do not add up (content changed in an update)",
+  "proRounds": "never resumed (timed rounds cannot fairly pause)"
+ },
+ "celebrations": {
+  "adventureComplete": "when the island's Explorer Cup award is newly won (i.e. its 10th level just cleared): gold crowned cup (cup_gold), island badge medallion, confetti, sunburst. Headline \"Adventure Complete!\", subject = island name, \"All 10 levels cleared. The {cup title} is yours.\" Once per island, ever.",
+  "perfectLevel": "every time a map level is finished 10/10 (if no adventure celebration): silver star cup (cup_silver). \"Perfect Level!\", \"Level {n}\", \"{c} out of {t} — not one mistake!\"",
+  "timing": "0.35 s after the result screen appears; tap anywhere or \"Awesome!\" to close",
+  "resultConfetti": "map result: when 2-3 stars. Pro result: when perfect or at most one wrong."
+ },
+ "player": {
+  "nameMaxChars": 14,
+  "askedOnFirstLaunch": true,
+  "greeting": "\"Hi, {name}!\" on the map, or \"Hi there!\""
+ },
+ "audio": {
+  "musicDefault": true,
+  "effectsDefault": true,
+  "musicVolumeDefault": 1.0,
+  "musicVolumeRange": [
+   0.1,
+   1.0
+  ],
+  "musicLevel": "0.18 x volume slider (music always sits under the effects)",
+  "duckFor": "screen reader / other app audio: to 25%",
+  "crossfade": "0.9 s",
+  "wrongSound": "\"oops\" if bundled, otherwise \"wrong\" at 45% volume",
+  "respectSilentMode": true
+ }
+}

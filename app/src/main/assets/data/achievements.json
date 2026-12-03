@@ -1,0 +1,668 @@
+{
+ "schemaVersion": 1,
+ "measures": {
+  "correctAnswers": "lifetime correct answers anywhere (map + Pro + Daily)",
+  "questionsAnswered": "lifetime questions answered anywhere",
+  "gemsEarned": "lifetime gems earned (never goes down when spending)",
+  "bestStreak": "longest run of correct answers in any single round",
+  "perfectLevels": "map levels finished 10/10 (counts every time)",
+  "proRounds(mode)": "rounds finished in that Pro mode",
+  "perfectRunWins": "Perfect Run rounds finished with no wrong answer",
+  "islandsComplete": "islands with all 10 levels cleared"
+ },
+ "awarding": "After every banked round, loop over all awards not yet won; any whose measure >= target is won, pays its gems (which count toward gemsEarned) and sticker, and the loop repeats until nothing new qualifies. The awards won by that round are shown on the result screen.",
+ "adventureLadders": [
+  {
+   "islandId": 0,
+   "island": "Jungle Kingdom",
+   "rungs": [
+    {
+     "id": "adv.0.bronze",
+     "emoji": "🥉",
+     "title": "Bronze Badge",
+     "detail": "25 right in Jungle Kingdom",
+     "measure": "best correct answers in this island (sum of best score per level, out of 100)",
+     "target": 25,
+     "gems": 15
+    },
+    {
+     "id": "adv.0.silver",
+     "emoji": "🥈",
+     "title": "Silver Badge",
+     "detail": "50 right in Jungle Kingdom",
+     "measure": "same",
+     "target": 50,
+     "gems": 25
+    },
+    {
+     "id": "adv.0.gold",
+     "emoji": "🥇",
+     "title": "Gold Badge",
+     "detail": "75 right in Jungle Kingdom",
+     "measure": "same",
+     "target": 75,
+     "gems": 40
+    },
+    {
+     "id": "adv.0.cup",
+     "emoji": "🏆",
+     "title": "Jungle Explorer Cup",
+     "detail": "Finish all 10 levels of Jungle Kingdom",
+     "measure": "levels cleared (>=1 star) in this island",
+     "target": 10,
+     "gems": 60
+    },
+    {
+     "id": "adv.0.crown",
+     "emoji": "👑",
+     "title": "Jungle Master Crown",
+     "detail": "Get all 100 questions right in Jungle Kingdom",
+     "measure": "best correct answers in this island",
+     "target": 100,
+     "gems": 100,
+     "stickerReward": "animal_e19"
+    }
+   ]
+  },
+  {
+   "islandId": 1,
+   "island": "Galaxy Quest",
+   "rungs": [
+    {
+     "id": "adv.1.bronze",
+     "emoji": "🥉",
+     "title": "Bronze Badge",
+     "detail": "25 right in Galaxy Quest",
+     "measure": "best correct answers in this island (sum of best score per level, out of 100)",
+     "target": 25,
+     "gems": 15
+    },
+    {
+     "id": "adv.1.silver",
+     "emoji": "🥈",
+     "title": "Silver Badge",
+     "detail": "50 right in Galaxy Quest",
+     "measure": "same",
+     "target": 50,
+     "gems": 25
+    },
+    {
+     "id": "adv.1.gold",
+     "emoji": "🥇",
+     "title": "Gold Badge",
+     "detail": "75 right in Galaxy Quest",
+     "measure": "same",
+     "target": 75,
+     "gems": 40
+    },
+    {
+     "id": "adv.1.cup",
+     "emoji": "🏆",
+     "title": "Galaxy Explorer Cup",
+     "detail": "Finish all 10 levels of Galaxy Quest",
+     "measure": "levels cleared (>=1 star) in this island",
+     "target": 10,
+     "gems": 60
+    },
+    {
+     "id": "adv.1.crown",
+     "emoji": "👑",
+     "title": "Galaxy Master Crown",
+     "detail": "Get all 100 questions right in Galaxy Quest",
+     "measure": "best correct answers in this island",
+     "target": 100,
+     "gems": 100,
+     "stickerReward": "galaxy_e3"
+    }
+   ]
+  },
+  {
+   "islandId": 2,
+   "island": "Dino Valley",
+   "rungs": [
+    {
+     "id": "adv.2.bronze",
+     "emoji": "🥉",
+     "title": "Bronze Badge",
+     "detail": "25 right in Dino Valley",
+     "measure": "best correct answers in this island (sum of best score per level, out of 100)",
+     "target": 25,
+     "gems": 15
+    },
+    {
+     "id": "adv.2.silver",
+     "emoji": "🥈",
+     "title": "Silver Badge",
+     "detail": "50 right in Dino Valley",
+     "measure": "same",
+     "target": 50,
+     "gems": 25
+    },
+    {
+     "id": "adv.2.gold",
+     "emoji": "🥇",
+     "title": "Gold Badge",
+     "detail": "75 right in Dino Valley",
+     "measure": "same",
+     "target": 75,
+     "gems": 40
+    },
+    {
+     "id": "adv.2.cup",
+     "emoji": "🏆",
+     "title": "Dino Explorer Cup",
+     "detail": "Finish all 10 levels of Dino Valley",
+     "measure": "levels cleared (>=1 star) in this island",
+     "target": 10,
+     "gems": 60
+    },
+    {
+     "id": "adv.2.crown",
+     "emoji": "👑",
+     "title": "Dino Master Crown",
+     "detail": "Get all 100 questions right in Dino Valley",
+     "measure": "best correct answers in this island",
+     "target": 100,
+     "gems": 100,
+     "stickerReward": "dino_e6"
+    }
+   ]
+  },
+  {
+   "islandId": 3,
+   "island": "Ocean Paradise",
+   "rungs": [
+    {
+     "id": "adv.3.bronze",
+     "emoji": "🥉",
+     "title": "Bronze Badge",
+     "detail": "25 right in Ocean Paradise",
+     "measure": "best correct answers in this island (sum of best score per level, out of 100)",
+     "target": 25,
+     "gems": 15
+    },
+    {
+     "id": "adv.3.silver",
+     "emoji": "🥈",
+     "title": "Silver Badge",
+     "detail": "50 right in Ocean Paradise",
+     "measure": "same",
+     "target": 50,
+     "gems": 25
+    },
+    {
+     "id": "adv.3.gold",
+     "emoji": "🥇",
+     "title": "Gold Badge",
+     "detail": "75 right in Ocean Paradise",
+     "measure": "same",
+     "target": 75,
+     "gems": 40
+    },
+    {
+     "id": "adv.3.cup",
+     "emoji": "🏆",
+     "title": "Ocean Explorer Cup",
+     "detail": "Finish all 10 levels of Ocean Paradise",
+     "measure": "levels cleared (>=1 star) in this island",
+     "target": 10,
+     "gems": 60
+    },
+    {
+     "id": "adv.3.crown",
+     "emoji": "👑",
+     "title": "Ocean Master Crown",
+     "detail": "Get all 100 questions right in Ocean Paradise",
+     "measure": "best correct answers in this island",
+     "target": 100,
+     "gems": 100,
+     "stickerReward": "ocean_e4"
+    }
+   ]
+  },
+  {
+   "islandId": 4,
+   "island": "Explorer's Trail",
+   "rungs": [
+    {
+     "id": "adv.4.bronze",
+     "emoji": "🥉",
+     "title": "Bronze Badge",
+     "detail": "25 right in Explorer's Trail",
+     "measure": "best correct answers in this island (sum of best score per level, out of 100)",
+     "target": 25,
+     "gems": 15
+    },
+    {
+     "id": "adv.4.silver",
+     "emoji": "🥈",
+     "title": "Silver Badge",
+     "detail": "50 right in Explorer's Trail",
+     "measure": "same",
+     "target": 50,
+     "gems": 25
+    },
+    {
+     "id": "adv.4.gold",
+     "emoji": "🥇",
+     "title": "Gold Badge",
+     "detail": "75 right in Explorer's Trail",
+     "measure": "same",
+     "target": 75,
+     "gems": 40
+    },
+    {
+     "id": "adv.4.cup",
+     "emoji": "🏆",
+     "title": "Trail Explorer Cup",
+     "detail": "Finish all 10 levels of Explorer's Trail",
+     "measure": "levels cleared (>=1 star) in this island",
+     "target": 10,
+     "gems": 60
+    },
+    {
+     "id": "adv.4.crown",
+     "emoji": "👑",
+     "title": "Trail Master Crown",
+     "detail": "Get all 100 questions right in Explorer's Trail",
+     "measure": "best correct answers in this island",
+     "target": 100,
+     "gems": 100,
+     "stickerReward": "explorer_e3"
+    }
+   ]
+  },
+  {
+   "islandId": 5,
+   "island": "Blossom Garden",
+   "rungs": [
+    {
+     "id": "adv.5.bronze",
+     "emoji": "🥉",
+     "title": "Bronze Badge",
+     "detail": "25 right in Blossom Garden",
+     "measure": "best correct answers in this island (sum of best score per level, out of 100)",
+     "target": 25,
+     "gems": 15
+    },
+    {
+     "id": "adv.5.silver",
+     "emoji": "🥈",
+     "title": "Silver Badge",
+     "detail": "50 right in Blossom Garden",
+     "measure": "same",
+     "target": 50,
+     "gems": 25
+    },
+    {
+     "id": "adv.5.gold",
+     "emoji": "🥇",
+     "title": "Gold Badge",
+     "detail": "75 right in Blossom Garden",
+     "measure": "same",
+     "target": 75,
+     "gems": 40
+    },
+    {
+     "id": "adv.5.cup",
+     "emoji": "🏆",
+     "title": "Garden Explorer Cup",
+     "detail": "Finish all 10 levels of Blossom Garden",
+     "measure": "levels cleared (>=1 star) in this island",
+     "target": 10,
+     "gems": 60
+    },
+    {
+     "id": "adv.5.crown",
+     "emoji": "👑",
+     "title": "Garden Master Crown",
+     "detail": "Get all 100 questions right in Blossom Garden",
+     "measure": "best correct answers in this island",
+     "target": 100,
+     "gems": 100,
+     "stickerReward": "blossom_c4"
+    }
+   ]
+  },
+  {
+   "islandId": 6,
+   "island": "Science Lab",
+   "rungs": [
+    {
+     "id": "adv.6.bronze",
+     "emoji": "🥉",
+     "title": "Bronze Badge",
+     "detail": "25 right in Science Lab",
+     "measure": "best correct answers in this island (sum of best score per level, out of 100)",
+     "target": 25,
+     "gems": 15
+    },
+    {
+     "id": "adv.6.silver",
+     "emoji": "🥈",
+     "title": "Silver Badge",
+     "detail": "50 right in Science Lab",
+     "measure": "same",
+     "target": 50,
+     "gems": 25
+    },
+    {
+     "id": "adv.6.gold",
+     "emoji": "🥇",
+     "title": "Gold Badge",
+     "detail": "75 right in Science Lab",
+     "measure": "same",
+     "target": 75,
+     "gems": 40
+    },
+    {
+     "id": "adv.6.cup",
+     "emoji": "🏆",
+     "title": "Junior Scientist Cup",
+     "detail": "Finish all 10 levels of Science Lab",
+     "measure": "levels cleared (>=1 star) in this island",
+     "target": 10,
+     "gems": 60
+    },
+    {
+     "id": "adv.6.crown",
+     "emoji": "👑",
+     "title": "Science Master Crown",
+     "detail": "Get all 100 questions right in Science Lab",
+     "measure": "best correct answers in this island",
+     "target": 100,
+     "gems": 100,
+     "stickerReward": "animal_e21"
+    }
+   ]
+  },
+  {
+   "islandId": 7,
+   "island": "Brain Castle",
+   "rungs": [
+    {
+     "id": "adv.7.bronze",
+     "emoji": "🥉",
+     "title": "Bronze Badge",
+     "detail": "25 right in Brain Castle",
+     "measure": "best correct answers in this island (sum of best score per level, out of 100)",
+     "target": 25,
+     "gems": 15
+    },
+    {
+     "id": "adv.7.silver",
+     "emoji": "🥈",
+     "title": "Silver Badge",
+     "detail": "50 right in Brain Castle",
+     "measure": "same",
+     "target": 50,
+     "gems": 25
+    },
+    {
+     "id": "adv.7.gold",
+     "emoji": "🥇",
+     "title": "Gold Badge",
+     "detail": "75 right in Brain Castle",
+     "measure": "same",
+     "target": 75,
+     "gems": 40
+    },
+    {
+     "id": "adv.7.cup",
+     "emoji": "🏆",
+     "title": "Brain Knight Cup",
+     "detail": "Finish all 10 levels of Brain Castle",
+     "measure": "levels cleared (>=1 star) in this island",
+     "target": 10,
+     "gems": 60
+    },
+    {
+     "id": "adv.7.crown",
+     "emoji": "👑",
+     "title": "Brain Champion Crown",
+     "detail": "Get all 100 questions right in Brain Castle",
+     "measure": "best correct answers in this island",
+     "target": 100,
+     "gems": 100,
+     "stickerReward": "dino_e1"
+    }
+   ]
+  },
+  {
+   "islandId": 8,
+   "island": "Ancient Kingdom",
+   "rungs": [
+    {
+     "id": "adv.8.bronze",
+     "emoji": "🥉",
+     "title": "Bronze Badge",
+     "detail": "25 right in Ancient Kingdom",
+     "measure": "best correct answers in this island (sum of best score per level, out of 100)",
+     "target": 25,
+     "gems": 15
+    },
+    {
+     "id": "adv.8.silver",
+     "emoji": "🥈",
+     "title": "Silver Badge",
+     "detail": "50 right in Ancient Kingdom",
+     "measure": "same",
+     "target": 50,
+     "gems": 25
+    },
+    {
+     "id": "adv.8.gold",
+     "emoji": "🥇",
+     "title": "Gold Badge",
+     "detail": "75 right in Ancient Kingdom",
+     "measure": "same",
+     "target": 75,
+     "gems": 40
+    },
+    {
+     "id": "adv.8.cup",
+     "emoji": "🏆",
+     "title": "Ancient Explorer Cup",
+     "detail": "Finish all 10 levels of Ancient Kingdom",
+     "measure": "levels cleared (>=1 star) in this island",
+     "target": 10,
+     "gems": 60
+    },
+    {
+     "id": "adv.8.crown",
+     "emoji": "👑",
+     "title": "Crown of the Ancients",
+     "detail": "Get all 100 questions right in Ancient Kingdom",
+     "measure": "best correct answers in this island",
+     "target": 100,
+     "gems": 100,
+     "stickerReward": "ocean_e3"
+    }
+   ]
+  },
+  {
+   "islandId": 9,
+   "island": "Champion's Summit",
+   "rungs": [
+    {
+     "id": "adv.9.bronze",
+     "emoji": "🥉",
+     "title": "Bronze Badge",
+     "detail": "25 right in Champion's Summit",
+     "measure": "best correct answers in this island (sum of best score per level, out of 100)",
+     "target": 25,
+     "gems": 15
+    },
+    {
+     "id": "adv.9.silver",
+     "emoji": "🥈",
+     "title": "Silver Badge",
+     "detail": "50 right in Champion's Summit",
+     "measure": "same",
+     "target": 50,
+     "gems": 25
+    },
+    {
+     "id": "adv.9.gold",
+     "emoji": "🥇",
+     "title": "Gold Badge",
+     "detail": "75 right in Champion's Summit",
+     "measure": "same",
+     "target": 75,
+     "gems": 40
+    },
+    {
+     "id": "adv.9.cup",
+     "emoji": "🏆",
+     "title": "Summit Explorer Cup",
+     "detail": "Finish all 10 levels of Champion's Summit",
+     "measure": "levels cleared (>=1 star) in this island",
+     "target": 10,
+     "gems": 60
+    },
+    {
+     "id": "adv.9.crown",
+     "emoji": "👑",
+     "title": "Ultimate Champion Cup",
+     "detail": "Get all 100 questions right in Champion's Summit",
+     "measure": "best correct answers in this island",
+     "target": 100,
+     "gems": 100,
+     "stickerReward": "galaxy_e6"
+    }
+   ]
+  }
+ ],
+ "grandCups": [
+  {
+   "id": "cup.bronze",
+   "emoji": "🥉",
+   "title": "Bronze Cup",
+   "detail": "Answer 50 questions correctly",
+   "measure": "correctAnswers",
+   "target": 50,
+   "gems": 25
+  },
+  {
+   "id": "cup.silver",
+   "emoji": "🥈",
+   "title": "Silver Cup",
+   "detail": "Answer 150 questions correctly",
+   "measure": "correctAnswers",
+   "target": 150,
+   "gems": 50
+  },
+  {
+   "id": "cup.gold",
+   "emoji": "🥇",
+   "title": "Gold Cup",
+   "detail": "Answer 300 questions correctly",
+   "measure": "correctAnswers",
+   "target": 300,
+   "gems": 75
+  },
+  {
+   "id": "cup.diamond",
+   "emoji": "💎",
+   "title": "Diamond Trophy",
+   "detail": "Answer 750 questions correctly",
+   "measure": "correctAnswers",
+   "target": 750,
+   "gems": 100,
+   "stickerReward": "explorer_e1"
+  }
+ ],
+ "badges": [
+  {
+   "id": "badge.perfectStar",
+   "emoji": "⭐️",
+   "title": "Perfect Star",
+   "detail": "Get 10 out of 10 in one level",
+   "measure": "perfectLevels",
+   "target": 1,
+   "gems": 0
+  },
+  {
+   "id": "badge.perfectMaster",
+   "emoji": "🌟",
+   "title": "Perfect Master",
+   "detail": "Get 10 perfect levels",
+   "measure": "perfectLevels",
+   "target": 10,
+   "gems": 50
+  },
+  {
+   "id": "badge.streakMaster",
+   "emoji": "🔥",
+   "title": "Streak Master",
+   "detail": "Get 10 correct answers in a row",
+   "measure": "bestStreak",
+   "target": 10,
+   "gems": 0
+  },
+  {
+   "id": "badge.lightningHero",
+   "emoji": "⚡️",
+   "title": "Lightning Hero",
+   "detail": "Finish 10 Lightning Rounds",
+   "measure": "proRounds(lightningRound)",
+   "target": 10,
+   "gems": 40
+  },
+  {
+   "id": "badge.speedChampion",
+   "emoji": "⏱️",
+   "title": "Speed Champion",
+   "detail": "Finish 10 Timed Challenges",
+   "measure": "proRounds(timedChallenge)",
+   "target": 10,
+   "gems": 40
+  },
+  {
+   "id": "badge.perfectRunner",
+   "emoji": "🎯",
+   "title": "Perfect Runner",
+   "detail": "Win 5 Perfect Runs",
+   "measure": "perfectRunWins",
+   "target": 5,
+   "gems": 40
+  },
+  {
+   "id": "badge.jewelHunter",
+   "emoji": "💎",
+   "title": "Gem Hunter",
+   "detail": "Earn 1,000 gems altogether",
+   "measure": "gemsEarned",
+   "target": 1000,
+   "gems": 0
+  },
+  {
+   "id": "badge.quizExplorer",
+   "emoji": "📚",
+   "title": "Quiz Explorer",
+   "detail": "Answer 100 questions",
+   "measure": "questionsAnswered",
+   "target": 100,
+   "gems": 0
+  },
+  {
+   "id": "badge.quizMaster",
+   "emoji": "👑",
+   "title": "Quiz Master",
+   "detail": "Answer 500 questions",
+   "measure": "questionsAnswered",
+   "target": 500,
+   "gems": 50
+  }
+ ],
+ "ultimate": {
+  "id": "ultimate.adventurer",
+  "emoji": "✨",
+  "title": "Ultimate Adventurer",
+  "detail": "Finish all 10 adventures",
+  "measure": "islandsComplete",
+  "target": 10,
+  "gems": 250,
+  "stickerReward": "ocean_e2"
+ }
+}
