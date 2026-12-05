@@ -87,6 +87,8 @@ app/src/main/
                     Sticker Book, Trophy Room, Name + Settings
 tools/import_ios_assets.py   copies and converts the art, sounds and data from the iOS repo
 store/play_store_icon_512.png
+store/feature_graphic_1024x500.png   Play feature graphic (made from the game's own art)
+store/listing.md                     store name, short and full description, ready to paste
 ```
 
 **How the screens are drawn.** Each screen is one painted picture.
