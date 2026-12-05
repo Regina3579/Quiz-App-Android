@@ -11,3 +11,7 @@ build/
 *.jks
 *.keystore
 keystore.properties
+
+# Signed bundles/APKs from Build > Generate Signed App Bundle (app/release/)
+/app/release/
+*.aab
