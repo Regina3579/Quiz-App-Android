@@ -28,7 +28,7 @@ import os
 import shutil
 import sys
 
-from PIL import Image
+from PIL import Image, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.abspath(os.path.join(HERE, ".."))
@@ -86,16 +86,27 @@ def main() -> int:
     for name in DATA_FILES:
         shutil.copyfile(os.path.join(data_dir, name), os.path.join(assets, name))
 
-    # App icon. The iOS art is a full square with its own dark frame; trim the
-    # outer 3 % so the launcher mask shows the painting rather than the frame.
+    # App icon. An adaptive-icon layer is 108 dp, but the launcher shows only
+    # the centre 72 dp, cut to its own shape (circle, squircle, ...). So the
+    # whole iOS picture goes in that centre 72 dp (288 of 432 px), not across
+    # the full layer, or launchers would show only a zoomed-in middle.
+    # The iOS art has a thin purple frame with dark rounded corners baked in;
+    # trim the outer 3 % so the mask cuts the painting, never the frame.
+    # The 72 px margin around it is seen only while the launcher animates the
+    # layers, so it holds a soft, enlarged copy of the art instead of a hard edge.
     icon = Image.open(os.path.join(ios, catalog["appIcon"]["file"])).convert("RGB")
     inset = round(icon.width * 0.03)
     art = icon.crop((inset, inset, icon.width - inset, icon.height - inset))
-    art.resize((432, 432), Image.LANCZOS).save(
-        os.path.join(drawable, "ic_launcher_art.webp"), "WEBP", quality=92, method=6)
+    layer, view = 432, 288
+    fg = art.resize((layer, layer), Image.LANCZOS).filter(ImageFilter.GaussianBlur(10))
+    fg.paste(art.resize((view, view), Image.LANCZOS), ((layer - view) // 2,) * 2)
+    fg.save(os.path.join(drawable, "ic_launcher_art.webp"), "WEBP", quality=95, method=6)
+    # Play Store icon: a full 512 px square with no rounded corners or frame,
+    # because Play cuts its own corners. Same trimmed art as the launcher.
     store = os.path.join(PROJECT, "store")
     os.makedirs(store, exist_ok=True)
-    icon.resize((512, 512), Image.LANCZOS).save(os.path.join(store, "play_store_icon_512.png"))
+    art.resize((512, 512), Image.LANCZOS).convert("RGBA").save(
+        os.path.join(store, "play_store_icon_512.png"), optimize=True)
 
     print(f"{copied} images -> {drawable}")
     print(f"{len(catalog['sounds'])} sounds -> {raw}")
