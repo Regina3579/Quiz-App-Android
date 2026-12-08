@@ -303,6 +303,8 @@ private fun LevelResult(route: Route.Quiz) {
     var starsShown by remember { mutableIntStateOf(0) }
     var celebrate by remember { mutableStateOf(false) }
     var celebration by remember { mutableStateOf<Celebration?>(null) }
+    var reviewing by remember { mutableStateOf(false) }
+    val mistakes = remember(s.results) { s.mistakes }
 
     LaunchedEffect(outcome) {
         shown = true
@@ -354,12 +356,25 @@ private fun LevelResult(route: Route.Quiz) {
             if (outcome.reward.total > 0) GemPanel(gemsShown, w) { LevelRewardRows(outcome.reward, w) }
             if (outcome.newAwards.isNotEmpty()) RewardChest(outcome.newAwards)
             Column(Modifier.padding(top = w * 0.02f), verticalArrangement = Arrangement.spacedBy(w * 0.028f)) {
+                if (mistakes.isNotEmpty()) LearnMistakesPill(mistakes.size, w) { reviewing = true }
                 GlossyPill("Play Again", "↻", Palette.pillPink, w, big = true) { s.restart() }
                 GlossyPill("Back to Trail", "🗺️", Palette.pillBlue, w) { nav.pop() }
             }
         }
         if (earned >= 2 && celebrate) Confetti(key = outcome)
         celebration?.let { CelebrationPopup(it) { celebration = null } }
+        if (reviewing) {
+            MistakeReview(mistakes, s.island.end, background = { IslandBackground(s.island, Scrim.Quiz) }) {
+                reviewing = false
+            }
+        }
     }
+}
+
+/** The result-screen button that opens "Learn From Mistakes". */
+@Composable
+fun LearnMistakesPill(count: Int, width: Dp, onClick: () -> Unit) {
+    GlossyPill(if (count == 1) "Learn My 1 Mistake" else "Learn My $count Mistakes", "📖", Palette.pillOrange, width,
+        onClick = onClick)
 }
 

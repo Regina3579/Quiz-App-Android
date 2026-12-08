@@ -16,6 +16,8 @@ class QuizResume(private val store: KeyValueStore) {
         val currentIndex: Int,
         val score: Int,
         val results: List<Boolean>,
+        /** The answer picked for each entry of [results]. Android only; older saves have none. */
+        val picks: List<Int?>? = null,
         val selectedOption: Int? = null,
         val hasAnswered: Boolean,
         val eliminated: List<Int>,

@@ -27,6 +27,7 @@ LEARN AS YOU PLAY
 • Every question comes with a "Did you know?" fact, so each answer teaches something new.
 • Stuck? Use a hint for a helpful clue, or 50-50 Magic to remove two wrong answers.
 • Earn stars and gems for every level, with bonuses for answer streaks and perfect rounds.
+• Learn From Mistakes: after each round, see the questions you missed with the right answers, then try them again.
 
 DAILY CHALLENGE
 Come back every day for 5 new questions and bonus gems.

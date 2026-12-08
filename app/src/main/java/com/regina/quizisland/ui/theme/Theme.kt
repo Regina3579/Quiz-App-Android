@@ -36,6 +36,7 @@ object Palette {
     val pillPink = listOf(Color(0xFFFF6BD9), Color(0xFFEB269E))
     val pillBlue = listOf(Color(0xFF3D70F5), Color(0xFF1F33B8))
     val pillCalm = listOf(Color(0xFF735CB8), Color(0xFF422E85))
+    val pillOrange = listOf(Color(0xFFFFB13D), Color(0xFFEF6A17))
     val tick = listOf(Color(0xFF75E86B), Color(0xFF21AD3D))
     val cross = listOf(Color(0xFFFF7A82), Color(0xFFDB2945))
 

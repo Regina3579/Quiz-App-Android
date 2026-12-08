@@ -2,7 +2,8 @@
 
 The Android version of **Quiz Island**, a family trivia game: 10 islands,
 1,000 questions, a sticker book, a trophy room, a free Daily Challenge and
-five Pro challenge modes.
+five Pro challenge modes. After every round, *Learn From Mistakes* shows the
+questions the player missed and lets them practise those again.
 
 It is a straight port of the iOS app, built from the *Android port guide*.
 The questions, hint clues, stickers and awards are the iOS app's own data,
@@ -121,13 +122,14 @@ The script reads `docs/android/data/assets.json` in the iOS repo. It then:
 ./gradlew :app:testDebugUnitTest
 ```
 
-27 JVM unit tests check the game logic against the real JSON data:
+33 JVM unit tests check the game logic against the real JSON data:
 
 | Test | What it checks |
 |---|---|
 | `GemRulesTest` | Gem payouts, stars, streak bonuses and hint prices match `game_rules.json`, including each mode's best possible gems (50 / 95 / 95 / 105 / 110 / 130) |
 | `ContentTest` | 10 islands × 10 levels × 10 questions, the Pro question tiers, stickers and free samples, unique awards with real prizes, and that every clue belongs to a real question |
 | `QuizSessionTest` | Every question has a written clue; the hint and 50-50 rules; scoring a whole level; resuming a half-played level |
+| `MistakesTest` | *Learn From Mistakes* lists exactly the wrong answers with what was picked; timeouts in timed modes; Perfect Run's last answer; picks survive a resumed level, and older saves without picks still work |
 | `DailyChallengeTest` | The weekday island schedule, 5 different questions, the same set all day, a new set the next day, and days counted at local midnight |
 
 ### Screenshots of every screen
@@ -136,7 +138,7 @@ The script reads `docs/android/data/assets.json` in the iOS repo. It then:
 ./gradlew :app:testDebugUnitTest -Pscreenshots --tests '*ScreenshotTest*'
 ```
 
-This uses Robolectric with native graphics to draw all 22 screens at
+This uses Robolectric with native graphics to draw all 27 screens and states at
 393 × 852 dp into `app/build/screenshots/`. These pictures are for
 checking the layout only. Robolectric has no colour emoji font, so emoji
 show as empty boxes in them. They are **not** store screenshots (see §5).
@@ -189,6 +191,7 @@ on purpose: only the Play Store app talks to the network.
 | Painted backgrounds | `pro_result_bg`, `pro_plans_bg` and `pro_info_bg` contain faint leftover panel edges and glow lines from the mock-ups. iOS shows them the same way. A cleaned export from the artist would remove them. |
 | Tall phones | The Pro hub and the 941 × 1671 briefings are shorter than a 20:9 phone. They sit at the top of the screen, with the letterbox colour below, exactly like iOS. |
 | ₹ sign | Shown with the system font where the rounded game font has no ₹ glyph. |
+| Learn From Mistakes | Android only for now. Result screens show "Learn My N Mistakes" when a round had wrong answers: a list of each missed question (your answer, the right answer, the fact), then a practice round of just those questions. Practice earns no gems and changes no progress. |
 
 ---
 

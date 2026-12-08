@@ -14,6 +14,14 @@ import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.click
 import androidx.compose.ui.unit.Density
 import com.regina.quizisland.QuizIslandApp
 import com.regina.quizisland.data.ProMode
@@ -72,6 +80,19 @@ class ScreenshotTest {
         File(out, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
+    /** Presses the button that shows [text] (no scrolling: the test clock is paused). */
+    private fun tap(text: String) {
+        // The innermost clickable that holds the text (the overlay itself also swallows taps).
+        rule.onAllNodes(hasClickAction() and hasAnyDescendant(hasText(text)), useUnmergedTree = true)
+            .onLast().performSemanticsAction(SemanticsActions.OnClick)
+    }
+
+    /** Touches the on-screen text [text] (answers and Next sit on screen, no scrolling needed). */
+    private fun touch(text: String) {
+        rule.onNode(hasText(text), useUnmergedTree = true).performTouchInput { click() }
+        rule.mainClock.advanceTimeBy(400)
+    }
+
     private fun show(r: Route, name: String, settleMs: Long = 1600) {
         route = r
         shoot(name, settleMs)
@@ -104,6 +125,28 @@ class ScreenshotTest {
             quiz.session.next()
         }
         shoot("06_level_result", 3000)
+        // Learn From Mistakes: a second play with three wrong answers.
+        val missed = setOf(1, 4, 7)
+        quiz.session.restart()
+        repeat(10) { i ->
+            val q = quiz.session.currentQuestion
+            quiz.session.select(if (i in missed) (q.correctIndex + 1) % 4 else q.correctIndex)
+            quiz.session.next()
+        }
+        shoot("06b_level_result_mistakes", 3000)
+        tap("Learn My 3 Mistakes")
+        shoot("06c_mistakes_list")
+        tap("Try Them Again")
+        shoot("06d_practice")
+        repeat(3) { n ->
+            val m = quiz.session.mistakes[n]
+            // Two right, one still wrong, so the finish screen offers another try.
+            val q = m.question
+            touch(q.options[if (n == 1) (q.correctIndex + 1) % 4 else q.correctIndex])
+            if (n == 0) shoot("06e_practice_right")
+            touch(if (n == 2) "See How I Did" else "Next")
+        }
+        shoot("06f_practice_done", 2500)
         show(Route.ProHub, "07_pro_hub")
         ProMode.entries.filter { it.isPro }.forEach { show(Route.Briefing(it), "08_brief_${it.key}") }
         val timed = Route.ProRound(app.newProSession(ProMode.TimedChallenge))

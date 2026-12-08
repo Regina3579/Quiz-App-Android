@@ -239,6 +239,8 @@ private fun ProResult(s: ProSession) {
     }
     var shown by remember { mutableStateOf(false) }
     var celebrate by remember { mutableStateOf(false) }
+    var reviewing by remember { mutableStateOf(false) }
+    val mistakes = remember(s.results, s.questions) { s.mistakes }
     LaunchedEffect(outcome) {
         shown = true
         delay(500)
@@ -292,6 +294,7 @@ private fun ProResult(s: ProSession) {
             }
             if (outcome.newAwards.isNotEmpty()) RewardChest(outcome.newAwards)
             Column(Modifier.padding(top = w * 0.02f), verticalArrangement = Arrangement.spacedBy(w * 0.028f)) {
+                if (mistakes.isNotEmpty()) LearnMistakesPill(mistakes.size, w) { reviewing = true }
                 if (mode.isOncePerDay) {
                     GlossyPill("Come back tomorrow for a new set", "📅", Palette.pillCalm, w)
                 } else {
@@ -302,6 +305,11 @@ private fun ProResult(s: ProSession) {
             }
         }
         if ((s.isPerfect || s.score >= s.totalQuestions - 1) && celebrate) Confetti(key = outcome)
+        if (reviewing) {
+            MistakeReview(mistakes, mode.end, background = { ProBackground() }) {
+                reviewing = false
+            }
+        }
     }
 }
 

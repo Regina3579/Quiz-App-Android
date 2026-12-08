@@ -27,6 +27,8 @@ class ProSession(
     var hasAnswered by mutableStateOf(false); private set
     var isFinished by mutableStateOf(false); private set
     var results by mutableStateOf<List<Boolean>>(emptyList()); private set
+    /** The answer picked for each answered question (null = the clock ran out), in step with [results]. */
+    var picks by mutableStateOf<List<Int?>>(emptyList()); private set
     var streak by mutableIntStateOf(0); private set
     var bestStreak by mutableIntStateOf(0); private set
     var timeRemaining by mutableIntStateOf(mode.secondsPerQuestion ?: 0); private set
@@ -42,6 +44,9 @@ class ProSession(
     val isTimed: Boolean get() = mode.secondsPerQuestion != null
     val isPerfect: Boolean get() = totalQuestions > 0 && score == totalQuestions
     private val allAnswered: Boolean get() = results.size >= totalQuestions
+
+    /** The questions answered wrong (or timed out), for "Learn From Mistakes". */
+    val mistakes: List<Mistake> get() = Mistakes.of(questions, results, picks, nullPickIsTimeout = true)
 
     val reward: GemReward
         get() = GemRules.reward(
@@ -61,7 +66,7 @@ class ProSession(
         selectedOption = index
         hasAnswered = true
         val correct = currentQuestion.isCorrect(index)
-        record(correct)
+        record(correct, index)
         if (!correct && mode.endsOnWrongAnswer) endedEarly = true
         return correct
     }
@@ -75,15 +80,16 @@ class ProSession(
             timedOut = true
             selectedOption = null
             hasAnswered = true
-            record(false)
+            record(false, null)
             if (mode.endsOnWrongAnswer) endedEarly = true
             return true
         }
         return false
     }
 
-    private fun record(correct: Boolean) {
+    private fun record(correct: Boolean, pick: Int?) {
         results = results + correct
+        picks = picks + pick
         if (correct) {
             score += 1
             streak += 1
@@ -117,6 +123,7 @@ class ProSession(
         hasAnswered = false
         isFinished = false
         results = emptyList()
+        picks = emptyList()
         streak = 0
         bestStreak = 0
         endedEarly = false

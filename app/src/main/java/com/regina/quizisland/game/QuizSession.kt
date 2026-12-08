@@ -29,6 +29,8 @@ class QuizSession(
     var isFinished by mutableStateOf(false); private set
     var eliminated by mutableStateOf<Set<Int>>(emptySet()); private set
     var results by mutableStateOf<List<Boolean>>(emptyList()); private set
+    /** The answer picked for each answered question, in step with [results]. */
+    var picks by mutableStateOf<List<Int?>>(emptyList()); private set
     var clue by mutableStateOf<String?>(null); private set
 
     init {
@@ -41,6 +43,9 @@ class QuizSession(
     val isLastQuestion: Boolean get() = currentIndex == totalQuestions - 1
     val starsEarned: Int get() = GemRules.stars(score, totalQuestions)
 
+    /** The questions answered wrong, for "Learn From Mistakes". */
+    val mistakes: List<Mistake> get() = Mistakes.of(questions, results, picks, nullPickIsTimeout = false)
+
     /** Returns true when the pick was right. */
     fun select(index: Int): Boolean? {
         if (hasAnswered) return null
@@ -49,6 +54,7 @@ class QuizSession(
         val correct = currentQuestion.isCorrect(index)
         if (correct) score += 1
         results = results + correct
+        picks = picks + index
         persist()
         return correct
     }
@@ -107,6 +113,7 @@ class QuizSession(
         hasAnswered = false
         isFinished = false
         results = emptyList()
+        picks = emptyList()
         eliminated = emptySet()
         clue = null
         resume.discard(island.id, level.number)
@@ -121,6 +128,7 @@ class QuizSession(
                 currentIndex = currentIndex,
                 score = score,
                 results = results,
+                picks = picks,
                 selectedOption = selectedOption,
                 hasAnswered = hasAnswered,
                 eliminated = eliminated.sorted(),
@@ -138,6 +146,8 @@ class QuizSession(
         currentIndex = saved.currentIndex
         score = saved.score
         results = saved.results
+        // Saves made before picks were kept have none: those mistakes show without "Your answer".
+        picks = saved.picks?.takeIf { it.size == saved.results.size } ?: List(saved.results.size) { null }
         selectedOption = if (saved.hasAnswered) saved.selectedOption else null
         hasAnswered = saved.hasAnswered
         eliminated = saved.eliminated.toSet()
