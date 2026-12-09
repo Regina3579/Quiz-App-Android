@@ -60,8 +60,8 @@ Without this file, the release build is left unsigned.
 | Android Gradle Plugin / Gradle | 8.13.2 / 8.14.3 |
 | Kotlin (+ Compose and serialization plugins) | 2.2.21 |
 | Jetpack Compose BOM | 2025.12.01 |
-| Play Billing Library | 8.3.0 |
-| Media3 ExoPlayer (music) | 1.8.0 |
+| Play Billing Library | 9.2.1 |
+| Media3 ExoPlayer (music) | 1.11.1 |
 | kotlinx-serialization-json | 1.9.0 |
 
 Lint lists newer versions of these libraries. They are pinned on purpose to

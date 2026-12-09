@@ -98,7 +98,10 @@ class Music(private val context: Context, private val settings: AudioSettings) {
         players[active]?.volume = target
     }
 
-    private fun player(i: Int): ExoPlayer = players[i] ?: ExoPlayer.Builder(context).build().also {
+    private fun player(i: Int): ExoPlayer = players[i] ?: ExoPlayer.Builder(context)
+        // Music only plays while the game is on screen, so no wake lock (and no WAKE_LOCK permission).
+        .setWakeMode(C.WAKE_MODE_NONE)
+        .build().also {
         it.setAudioAttributes(
             AudioAttributes.Builder().setUsage(C.USAGE_GAME).setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build(),
             /* handleAudioFocus = */ false,

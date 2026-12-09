@@ -11,6 +11,12 @@
         android:name="android.permission.INTERNET"
         tools:node="remove" />
 
+    <!-- Media3 1.9+ asks for this for its optional wake lock. Music runs only on
+         screen with the wake lock off (Music.kt), so it is not needed. -->
+    <uses-permission
+        android:name="android.permission.WAKE_LOCK"
+        tools:node="remove" />
+
     <application
         android:name=".QuizIslandApp"
         android:allowBackup="true"
