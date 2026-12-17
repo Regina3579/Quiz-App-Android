@@ -211,6 +211,8 @@ private fun LevelRound(route: Route.Quiz) {
     }
     if (expanded) s.currentQuestion.explanation?.let { ExplanationSheet(it, accent) { expanded = false } }
     if (shortfall > 0) NotEnoughGemsAlert(shortfall, progress.gems) { shortfall = 0 }
+    // First question ever: a short "How to Play" card.
+    if (app.onboarding.quizTipPending && !s.hasAnswered) QuizTipCard(onClose = { app.onboarding.finishQuizTip() })
 }
 
 @Composable

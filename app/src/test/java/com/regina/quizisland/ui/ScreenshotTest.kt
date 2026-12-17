@@ -19,6 +19,7 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.click
@@ -56,6 +57,9 @@ class ScreenshotTest {
         assumeTrue(System.getProperty("screenshots") == "true")
         app = rule.activity.application as QuizIslandApp
         app.progress.setName("Mia")
+        // The first-use help has its own pictures at the end.
+        app.onboarding.finishTour()
+        app.onboarding.finishQuizTip()
         val jungle = app.content.islands[0]
         // A little history: three levels played, so stars, gems and awards show.
         for (n in 1..3) {
@@ -165,5 +169,23 @@ class ScreenshotTest {
         show(Route.StickerBook, "16_sticker_book", 2500)
         show(Route.TrophyRoom, "17_trophy_room")
         show(Route.NameEntry(editing = true), "18_name")
+
+        // First-use help: the welcome tour, step by step.
+        app.onboarding.replayTour()
+        show(Route.Map, "19_tour_01", 2000)
+        for (n in 2..9) {
+            tap("Next")
+            shoot("19_tour_%02d".format(n), 1200)
+        }
+        tap("Let's Play!")
+        shoot("19_tour_done", 800)
+        // Settings: sound, help and share, then the grown-up check.
+        rule.onNodeWithContentDescription("Settings").performSemanticsAction(SemanticsActions.OnClick)
+        shoot("20_settings", 1200)
+        tap("Rate Quiz Island")
+        shoot("21_grown_up_check", 800)
+        tap("Cancel")
+        // Replaying the tour also brings back the "How to Play" card for the next question.
+        show(Route.Quiz(app.newQuizSession(jungle, jungle.level(1)!!)), "22_quiz_tip", 2000)
     }
 }

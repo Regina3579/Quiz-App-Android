@@ -8,6 +8,7 @@ import com.regina.quizisland.billing.ProStore
 import com.regina.quizisland.data.Content
 import com.regina.quizisland.data.DailyChallenge
 import com.regina.quizisland.data.GameProgress
+import com.regina.quizisland.data.Onboarding
 import com.regina.quizisland.data.PrefsStore
 import com.regina.quizisland.data.QuizResume
 import com.regina.quizisland.data.Island
@@ -31,6 +32,7 @@ class QuizIslandApp : Application() {
     lateinit var sound: Sound; private set
     lateinit var music: Music; private set
     lateinit var proStore: ProStore; private set
+    lateinit var onboarding: Onboarding; private set
 
     override fun onCreate() {
         super.onCreate()
@@ -42,5 +44,6 @@ class QuizIslandApp : Application() {
         sound = Sound(this, audioSettings)
         music = Music(this, audioSettings)
         proStore = ProStore(this, progress)
+        onboarding = Onboarding(store)
     }
 }

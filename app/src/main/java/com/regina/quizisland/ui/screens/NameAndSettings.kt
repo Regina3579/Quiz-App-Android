@@ -44,6 +44,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
@@ -55,6 +56,7 @@ import com.regina.quizisland.audio.Haptics
 import com.regina.quizisland.data.GameProgress
 import com.regina.quizisland.ui.LocalApp
 import com.regina.quizisland.ui.LocalNav
+import com.regina.quizisland.ui.StoreLinks
 import com.regina.quizisland.ui.components.Txt
 import com.regina.quizisland.ui.components.consumeTaps
 import com.regina.quizisland.ui.components.pressable
@@ -147,12 +149,15 @@ fun NameEntryScreen(editing: Boolean) {
 
 private val SheetInk = Color(0xFF4C2B0D)
 
-/** Sound settings sheet (guide §5.19). Changes apply at once. */
+/** Settings sheet (guide §5.19): sound, plus help and sharing. Changes apply at once. */
 @Composable
-fun SettingsSheet(onClose: () -> Unit) {
+fun SettingsSheet(onClose: () -> Unit, onReplayTour: () -> Unit) {
     val app = LocalApp.current
+    val context = LocalContext.current
     val settings = app.audioSettings
-    BackHandler(onBack = onClose)
+    /** Rate or Share, waiting for the grown-up check. */
+    var gated by remember { mutableStateOf<GatedAction?>(null) }
+    BackHandler(enabled = gated == null, onBack = onClose)
     val slide = remember { Animatable(1f) }
     LaunchedEffect(Unit) { slide.animateTo(0f, spring(dampingRatio = 0.9f, stiffness = 400f)) }
 
@@ -172,8 +177,9 @@ fun SettingsSheet(onClose: () -> Unit) {
             Column(Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 4.dp),
                 horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 Txt("⚙️", TextStyle(fontSize = 42.sp))
-                Txt("Sound", Type.display(28f, SheetInk))
+                Txt("Settings", Type.display(28f, SheetInk))
             }
+            SectionLabel("Sound")
             ToggleRow("🎵", "Music", "A gentle tune while you play", settings.musicOn) {
                 settings.updateMusicOn(it); app.music.applySettings()
             }
@@ -204,6 +210,10 @@ fun SettingsSheet(onClose: () -> Unit) {
                 Txt("The music always sits well under the questions, and drops back on its own whenever anything is being read aloud.",
                     Type.medium(13f, SheetInk.copy(alpha = 0.8f)))
             }
+            SectionLabel("Help & Share")
+            ActionRow("🗺️", "Replay the Tour", "See how everything works again", onReplayTour)
+            ActionRow("⭐", "Rate Quiz Island", "Tell us what you think on Google Play") { gated = GatedAction.Rate }
+            ActionRow("💌", "Share Quiz Island", "Send the game to family and friends") { gated = GatedAction.Share }
             Box(
                 Modifier.padding(top = 4.dp).fillMaxWidth().shadow(6.dp, RoundedCornerShape(20.dp))
                     .background(Color(0xFF997038), RoundedCornerShape(20.dp))
@@ -211,6 +221,42 @@ fun SettingsSheet(onClose: () -> Unit) {
                 contentAlignment = Alignment.Center,
             ) { Txt("Done", Type.bold(18f, Color.White)) }
         }
+        gated?.let { action ->
+            GrownUpGate(
+                reason = when (action) {
+                    GatedAction.Rate -> "This opens Google Play so a grown-up can rate the game. Please answer to continue."
+                    GatedAction.Share -> "This opens the share menu so a grown-up can send the game. Please answer to continue."
+                },
+                onPass = {
+                    gated = null
+                    when (action) {
+                        GatedAction.Rate -> StoreLinks.openStorePage(context)
+                        GatedAction.Share -> StoreLinks.shareApp(context)
+                    }
+                },
+                onClose = { gated = null },
+            )
+        }
+    }
+}
+
+private enum class GatedAction { Rate, Share }
+
+@Composable
+private fun SectionLabel(text: String) {
+    Txt(text.uppercase(), Type.bold(13f, SheetInk.copy(alpha = 0.6f)), Modifier.padding(start = 6.dp, top = 2.dp))
+}
+
+@Composable
+private fun ActionRow(icon: String, title: String, detail: String, onClick: () -> Unit) {
+    Row(Modifier.pressable(onClick = onClick).sheetCard().padding(15.dp), verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(13.dp)) {
+        Txt(icon, TextStyle(fontSize = 27.sp))
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Txt(title, Type.bold(18f, SheetInk))
+            Txt(detail, Type.medium(13f, SheetInk.copy(alpha = 0.7f)))
+        }
+        Txt("›", Type.bold(26f, SheetInk.copy(alpha = 0.5f)))
     }
 }
 

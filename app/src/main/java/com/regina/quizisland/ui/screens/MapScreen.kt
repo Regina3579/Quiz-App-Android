@@ -63,7 +63,10 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.regina.quizisland.R
@@ -199,9 +202,28 @@ fun MapScreen() {
                     .shadow(4.dp, CircleShape)
                     .background(Palette.mapSettingsFill, CircleShape)
                     .border(2.dp, Palette.mapSettingsRing, CircleShape)
-                    .tapArea { showSettings = true },
+                    .tapArea { showSettings = true }
+                    .semantics { contentDescription = "Settings" },
                 contentAlignment = Alignment.Center,
             ) { SlidersIcon(side * 0.44f, Palette.mapInk) }
+        }
+
+        // First visit (and "Replay the Tour" in Settings): the welcome tour.
+        if (app.onboarding.tourShowing && !showSettings) {
+            WelcomeTour(
+                steps = tourSteps(
+                    name = progress.playerName,
+                    islands = WINDOW,
+                    gems = FracRect.centred(0.165f, 0.084f, 0.25f, 0.05f),
+                    daily = DAILY,
+                    book = BOOK,
+                    trophies = FracRect.centred(COLUMN_X, 0.426f, COLUMN_W, COLUMN_W * FRAME_ASPECT / (583f / 600f)),
+                    settings = FracRect.centred(0.085f, 0.930f, 0.13f, 0.13f * FRAME_ASPECT),
+                ),
+                frameOrigin = DpOffset((maxWidth - w) / 2, (maxHeight - h) / 2),
+                frameW = w, frameH = h,
+                onDone = { app.onboarding.finishTour() },
+            )
         }
     }
 
@@ -215,7 +237,10 @@ fun MapScreen() {
             onClose = { lockedIsland = null },
         )
     }
-    if (showSettings) SettingsSheet(onClose = { showSettings = false })
+    if (showSettings) SettingsSheet(
+        onClose = { showSettings = false },
+        onReplayTour = { showSettings = false; app.onboarding.replayTour() },
+    )
 }
 
 /** The scrolling trail of islands inside the parchment window. */
